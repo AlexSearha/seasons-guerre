@@ -6,6 +6,7 @@ import FireLayer from "@/components/FireLayer";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Story from "@/components/Story";
+import Videos from "@/components/Videos";
 
 export default function Page() {
   return (
@@ -17,6 +18,7 @@ export default function Page() {
         <Story />
         <Bataillons />
         <Evenements />
+        <Videos />
         <Contact />
       </main>
       <Footer />

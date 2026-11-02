@@ -1,7 +1,8 @@
 const links = [
   { href: "#recit", label: "Le récit" },
   { href: "#ecouter", label: "Écouter" },
-  { href: "#events", label: "Événements" },
+  { href: "#videos", label: "Vidéos" },
+  { href: "##events", label: "Événements" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -15,7 +16,7 @@ export default function Dock() {
         <a
           key={l.href}
           href={l.href}
-          className="whitespace-nowrap rounded-full px-3 py-2 font-ui text-sm font-semibold transition hover:bg-sepia hover:text-ink sm:px-4 sm:text-base"
+          className="whitespace-nowrap rounded-full px-2 py-2 font-ui text-[13px] font-semibold transition hover:bg-sepia hover:text-ink sm:px-4 sm:text-base"
         >
           {l.label}
         </a>
