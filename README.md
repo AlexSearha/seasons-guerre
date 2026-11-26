@@ -1,31 +1,62 @@
-# 📜 Stack Technique – 1871 : Les Cendres et le Sang
+# 1871 : les cendres et le sang — site teaser
 
-**Auteur :** Alex Searha  
-**Projet :** `1871-les-cendres-et-le-sang`
+Site d’attente du projet **1871 : les cendres et le sang** (Seasons).
+Next.js 16 (App Router) · React 19 · TypeScript · CSS simple, sans dépendance supplémentaire.
 
----
+## Démarrer
 
-## ⚙️ Technologies Utilisées
+```bash
+npm install
+cp .env.example .env.local   # puis remplir les valeurs
+npm run dev                  # http://localhost:3000
+```
 
-| Catégorie               | Technologie         | Version / Détails                   |
-| :---------------------- | :------------------ | :---------------------------------- |
-| **Framework Fullstack** | **Next.js**         | `v16.4` (App Router)                |
-| **UI & Logique**        | **React**           | `v19.0`                             |
-| **Langage**             | **TypeScript**      | `v5.7`                              |
-| **Stylisation**         | **Tailwind CSS**    | `v4.0` (via `@tailwindcss/postcss`) |
-| **Animations**          | **Motion**          | `v12.0` (ex-Framer Motion)          |
-| **Iconographie**        | **Lucide React**    | `v0.468`                            |
-| **Formulaires**         | **React Hook Form** | `v7.54` + `@hookform/resolvers`     |
-| **Validation Schema**   | **Zod**             | `v4.0`                              |
-| **Envoi d'E-mails**     | **Resend**          | `v6.35`                             |
+Mise en production :
 
----
+```bash
+npm run build
+npm start
+```
 
-## 📧 Service d'E-mail (Resend)
+Le projet se déploie tel quel sur Vercel (ajouter les variables de `.env.example` dans les réglages du projet).
+Node.js 20.9 ou plus récent est requis.
 
-- **Nom du service :** Resend
-- **Site officiel / Connexion :** [https://resend.com](https://resend.com)
-- **Tableau de bord :** [https://resend.com/overview](https://resend.com/overview)
-- **Variable d'environnement :** `MAILER_RESEND_SECRET_KEY`
+## Structure
 
-> **Note d'utilisation :** Les e-mails sont envoyés via l'API Resend depuis la route de contact (`/api/contact`). L'adresse d'expéditeur doit utiliser un nom de domaine validé sur le compte Resend.
+```
+app/
+  layout.tsx          polices (next/font), métadonnées, <html lang="fr">
+  page.tsx            ordre des sections
+  globals.css         tout le style
+  api/notify/route.ts inscription « Recevoir la dépêche » → NOTIFY_ENDPOINT
+components/
+  Intro.tsx           titre + phrase de présentation + tampon « Bientôt »
+  Parcours.tsx        section carte + frise des étapes (mobile)
+  ParcoursMap.tsx     carte animée (client) : démarre à l’écran, bouton « Rejouer »
+  Rapports.tsx        extrait du carnet, chiffres, légende, vidéo, formulaire
+  NotifyForm.tsx      formulaire d’inscription (client)
+  YouTubeLite.tsx     lecteur YouTube chargé au clic (client)
+  Reveal.tsx          apparition au défilement (client)
+  TopBar.tsx
+lib/
+  site.ts             liens, textes généraux, réglages YouTube
+  parcours.ts         TOUTES les données de la carte : tracés, lieux, dates, incendies, étapes
+```
+
+## Modifier la carte
+
+Tout se règle dans `lib/parcours.ts` :
+
+- `routes` : segments du parcours (tracé SVG, délai et durée d’animation) ;
+- `places` / `dates` : textes posés sur la carte (coordonnées dans un repère 1000 × 660) ;
+- `fires` : incendies ;
+- `etapes` : frise affichée sous la carte sur mobile.
+
+Les délais sont en secondes à partir du moment où la carte apparaît à l’écran.
+
+## Formulaire d’inscription
+
+1. Créer un formulaire sur un service comme Formspree.
+2. Mettre son adresse dans `NOTIFY_ENDPOINT` (fichier `.env.local` ou réglages de l’hébergeur).
+
+L’adresse reste côté serveur. Un champ piège invisible filtre les robots les plus simples.
