@@ -64,7 +64,7 @@ export default function ParcoursMap() {
         <svg
           viewBox="0 0 1000 660"
           role="img"
-          aria-label="Plan de Paris en 1871 : le parcours d’Aristide, d’avril au 28 mai, et les incendies qu’il décrit"
+          aria-label="Plan de Paris en 1871 : le parcours d’Aristide, d’avril à fin mai, et les incendies qu’il décrit"
         >
           <defs>
             <radialGradient id="fg">

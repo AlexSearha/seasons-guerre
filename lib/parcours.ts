@@ -116,5 +116,5 @@ export const etapes: Etape[] = [
   { date: "22 mai · 4 h", texte: "Entrée dans Paris par le Point du Jour, Champ de Mars, Trocadéro" },
   { date: "Nuit du 23 mai", texte: "Tuileries, Cour des comptes, Hôtel de Ville en flammes", feu: true },
   { date: "26 mai", texte: "Les greniers d’abondance fument encore", feu: true },
-  { date: "28 mai", texte: "Place du Trône, rue Ménilmontant, La Roquette :", secret: "à paraître" },
+  { date: "28 mai", texte: "Place du Trône, rue Ménilmontant, La Roquette : fin du récit" },
 ];

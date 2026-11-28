@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Abril_Fatface, Archivo_Narrow, IM_Fell_English, IM_Fell_English_SC } from "next/font/google";
+import { jsonLd, seo } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -15,20 +16,37 @@ const fell = IM_Fell_English({
 const fellSc = IM_Fell_English_SC({ weight: "400", subsets: ["latin"], variable: "--font-fell-sc", display: "swap" });
 const archivo = Archivo_Narrow({ weight: ["600", "700"], subsets: ["latin"], variable: "--font-archivo", display: "swap" });
 
-const description = "Avril – mai 1871. Le carnet de route d’un soldat, de Meudon à la Roquette. Bientôt.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.title} — Bientôt`,
-  description,
+  title: seo.title,
+  description: seo.description,
+  keywords: [...seo.keywords],
+  applicationName: seo.titleShort,
+  authors: [{ name: site.author, url: site.url }],
+  creator: site.author,
+  publisher: site.author,
+  category: "music",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: site.title,
-    description,
-    siteName: site.author,
+    title: seo.title,
+    description: seo.description,
+    url: "/",
+    siteName: `${site.author} — ${seo.titleShort}`,
     locale: "fr_FR",
     type: "website",
+    images: [seo.ogImage],
   },
-  twitter: { card: "summary_large_image", title: site.title, description },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+    images: [seo.ogImage.url],
+  },
 };
 
 export const viewport: Viewport = {
@@ -39,7 +57,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="fr" className={`${abril.variable} ${fell.variable} ${fellSc.variable} ${archivo.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script
+          type="application/ld+json"
+          // Données structurées pour les moteurs de recherche
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }}
+        />
+      </body>
     </html>
   );
 }

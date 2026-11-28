@@ -3,6 +3,31 @@
 Site d’attente du projet **1871 : les cendres et le sang** (Seasons).
 Next.js 16 (App Router) · React 19 · TypeScript · CSS simple, sans dépendance supplémentaire.
 
+## Deux versions dans le même projet
+
+| `NEXT_PUBLIC_PHASE` | Ce qui s’affiche |
+|---|---|
+| `soon` (par défaut) | **Site d’attente** : affiche plein écran (gravure + titre + accroche), extrait du carnet, coulisses, inscription |
+| `sortie` | **Sortie officielle** : titre, plan de Paris animé avec le parcours d’Aristide, rapports, inscription |
+
+Pour passer à la sortie : mettre `NEXT_PUBLIC_PHASE=sortie` chez l’hébergeur puis redéployer.
+
+### Image de l’affiche
+
+`public/hero.jpg` est une **illustration provisoire** (ruines en flammes, façon gravure).
+Remplacez-la par votre gravure ou photo d’époque, au même nom, en paysage, 2400 px de large environ.
+Le cadrage se règle avec `object-position` dans `.affiche-img img` (`app/globals.css`).
+
+## Référencement
+
+- `lib/seo.ts` : titre, description, mots-clés (Seasons, Seasons Novel, SeasonsNovel, 1870, 1871, Guerre, The Inner Path…), profils officiels et données structurées schema.org (groupe + œuvre).
+- `app/sitemap.ts` et `app/robots.ts` : `/sitemap.xml` et `/robots.txt` générés automatiquement.
+- `public/og.jpg` : image d’aperçu lors des partages (1200 × 630).
+- `app/favicon.ico`, `app/icon.svg`, `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts` : icônes d’onglet, d’écran d’accueil (iPhone, Android) et de favori.
+- Le pied de page contient une phrase de présentation visible, qui compte davantage pour Google que la balise « keywords ».
+
+Après la mise en ligne, déclarez le site dans Google Search Console et Bing Webmaster Tools et soumettez `/sitemap.xml`.
+
 ## Démarrer
 
 ```bash
@@ -30,6 +55,11 @@ app/
   globals.css         tout le style
   api/notify/route.ts inscription « Recevoir la dépêche » → NOTIFY_ENDPOINT
 components/
+  Affiche.tsx         [soon] écran d’ouverture : gravure, titre, accroche
+  Coulisses.tsx       [soon] grande section vidéo + boutons S’abonner / Toutes les vidéos
+  Teaser.tsx          [soon] coulisses, extrait du carnet, inscription
+  Embers.tsx          braises animées
+  LegendIcons.tsx     symboles de la légende du plan (mêmes traits que la carte)
   Intro.tsx           titre + phrase de présentation + tampon « Bientôt »
   Parcours.tsx        section carte + frise des étapes (mobile)
   ParcoursMap.tsx     carte animée (client) : démarre à l’écran, bouton « Rejouer »
@@ -39,7 +69,8 @@ components/
   Reveal.tsx          apparition au défilement (client)
   TopBar.tsx
 lib/
-  site.ts             liens, textes généraux, réglages YouTube
+  site.ts             phase, liens, textes (accroche, présentation), réglages YouTube
+  youtube.ts          miniature : dernière vidéo de la chaîne (flux RSS, relu toutes les heures)
   parcours.ts         TOUTES les données de la carte : tracés, lieux, dates, incendies, étapes
 ```
 

@@ -4,9 +4,9 @@ import { useState } from "react";
 import { site } from "@/lib/site";
 
 /** Lecteur YouTube chargé seulement au clic (aucun cookie ni script tiers avant). */
-export default function YouTubeLite({ thumbId }: { thumbId: string | null }) {
+export default function YouTubeLite({ thumbId = null }: { thumbId?: string | null }) {
   const [playing, setPlaying] = useState(false);
-  const [thumb, setThumb] = useState(
+  const [thumb, setThumb] = useState<string | null>(
     thumbId ? `https://i.ytimg.com/vi/${thumbId}/maxresdefault.jpg` : null,
   );
 
@@ -17,12 +17,7 @@ export default function YouTubeLite({ thumbId }: { thumbId: string | null }) {
   return (
     <div className="frame">
       {playing ? (
-        <iframe
-          src={src}
-          title="Vidéos de production"
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
+        <iframe src={src} title="Vidéos de production" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen />
       ) : (
         <>
           {thumb && (
@@ -32,18 +27,14 @@ export default function YouTubeLite({ thumbId }: { thumbId: string | null }) {
               src={thumb}
               alt=""
               loading="lazy"
-              // maxresdefault n'existe pas pour toutes les vidéos : repli sur hqdefault
-              onError={() =>
-                thumbId &&
-                setThumb(`https://i.ytimg.com/vi/${thumbId}/hqdefault.jpg`)
-              }
+              // maxresdefault n’existe pas pour toutes les vidéos : repli sur hqdefault
+              onError={() => {
+                if (thumbId && !thumb.includes("hqdefault")) setThumb(`https://i.ytimg.com/vi/${thumbId}/hqdefault.jpg`);
+                else setThumb(null);
+              }}
             />
           )}
-          <button
-            type="button"
-            aria-label="Lire la vidéo"
-            onClick={() => setPlaying(true)}
-          >
+          <button type="button" aria-label="Lire la vidéo" onClick={() => setPlaying(true)}>
             ▶
           </button>
         </>
