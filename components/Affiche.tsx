@@ -7,7 +7,7 @@ export default function Affiche() {
   return (
     <header className="affiche">
       <div className="affiche-img">
-        <Image src="/hero.jpg" alt="" fill priority sizes="100vw" />
+        <Image src="/backdrop.png" alt="" fill priority sizes="100vw" />
       </div>
       <Embers />
       <div className="affiche-txt">
