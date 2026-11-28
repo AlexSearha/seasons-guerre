@@ -22,6 +22,8 @@ export const site = {
   youtubePlaylist: process.env.NEXT_PUBLIC_YT_PLAYLIST || "UU8-sZBPr8exC6U3dtbyOezw",
   /** Identifiant d’une vidéo précise ; prioritaire sur la playlist s’il est renseigné. */
   youtubeVideo: process.env.NEXT_PUBLIC_YT_VIDEO || "",
+  /** Site du premier projet de Seasons. */
+  innerPathUrl: "https://the-inner-path.seasonsnovel.com",
   instagram: "https://www.instagram.com/seasonsnovel",
   linktree: "https://linktr.ee/seasonsnovel",
 } as const;

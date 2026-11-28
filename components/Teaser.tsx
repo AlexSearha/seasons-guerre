@@ -12,14 +12,13 @@ export default function Teaser() {
         <Reveal className="card carnet-solo">
           <div className="no">Le carnet</div>
           <blockquote className="quote">
-            « Si c’était pour aller combattre contre les Prussiens, j’aurais
-            marché le cœur content… mais pour aller tirer sur des Français comme
-            moi… <span className="r">C’est désolant.</span> »
+            « Si c’était pour aller combattre contre les Prussiens, j’aurais marché le cœur content… mais pour aller tirer
+            sur des Français comme moi… <span className="r">C’est désolant.</span> »
             <cite>Aristide · bois de Meudon, 3 avril 1871</cite>
           </blockquote>
           <p className="sm">
-            De la neige de décembre 1870 aux incendies de mai 1871, un soldat
-            écrit ce qu’il voit et ce qu’il refuse de croire.
+            De la neige de décembre 1870 aux incendies de mai 1871, un soldat écrit ce qu’il voit et ce qu’il refuse de
+            croire.
           </p>
         </Reveal>
 
