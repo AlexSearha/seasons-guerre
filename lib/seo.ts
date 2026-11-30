@@ -37,7 +37,12 @@ export const seo = {
   alternateNames: ["Seasons Novel", "SeasonsNovel", "Seasons Project"],
   /** Profils officiels (relient le site au groupe dans les moteurs). */
   sameAs: [site.instagram, site.youtubeChannel, site.linktree],
-  ogImage: { url: "/og.jpg", width: 1200, height: 630, alt: "1871 : les cendres et le sang — Seasons — Bientôt" },
+  ogImage: {
+    url: "/og.jpg",
+    width: 1200,
+    height: 630,
+    alt: "1871 : les cendres et le sang — Seasons — Bientôt",
+  },
 } as const;
 
 /** Données structurées schema.org (JSON-LD) : le groupe, l’œuvre et le site. */

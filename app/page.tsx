@@ -29,20 +29,27 @@ export default function Home() {
         <InnerPath />
       </main>
       <footer className="ft">
-        <p className="about">
-          <strong>Seasons</strong> (Seasons Novel), créateurs de{" "}
-          <a href={site.innerPathUrl}>
-            <em>The Inner Path</em>
-          </a>, présente{" "}
-          <strong>1871 : les cendres et le sang</strong>, une DocuFiction orchestrale et metal sur la guerre de 1870 et
-          la Commune de Paris, à découvrir sur YouTube et sur scène.
-        </p>
         <nav className="ft-links" aria-label="Seasons ailleurs">
-          <a href={site.youtubeChannel} target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer">Instagram @seasonsnovel</a>
-          <a href={site.linktree} target="_blank" rel="noopener noreferrer">Tous les liens</a>
+          <a
+            href={site.youtubeChannel}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            YouTube
+          </a>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
+          </a>
+          <a href={site.bandcamp} target="_blank" rel="noopener noreferrer">
+            Bandcamp
+          </a>
+          <a href={site.linktree} target="_blank" rel="noopener noreferrer">
+            Tous les liens
+          </a>
         </nav>
-        <p>{site.author} · {site.title} · seasonsnovel.com</p>
+        <p>
+          Seasons · Seasons Novel · {site.title} · © {new Date().getFullYear()}
+        </p>
       </footer>
     </>
   );

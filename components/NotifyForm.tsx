@@ -20,7 +20,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Message correspondant à un code d’erreur de l’API (message par défaut si le code est inconnu). */
 function messageFor(code: unknown): string {
-  return typeof code === "string" && code in MESSAGES ? MESSAGES[code as MessageKey] : MESSAGES.default;
+  return typeof code === "string" && code in MESSAGES
+    ? MESSAGES[code as MessageKey]
+    : MESSAGES.default;
 }
 
 export default function NotifyForm() {
@@ -66,14 +68,22 @@ export default function NotifyForm() {
   }
 
   return (
-    <form ref={ref} className={`card order reveal${shown ? " in" : ""}`} onSubmit={onSubmit} noValidate>
+    <form
+      ref={ref}
+      className={`card order reveal${shown ? " in" : ""}`}
+      onSubmit={onSubmit}
+      noValidate
+    >
       <div className="no">Avis au public</div>
       <h4>Ordre de liaison</h4>
       <div className="dl">
         <span>Paris, mai 1871</span>
         <span>{site.author}</span>
       </div>
-      <p>La suite des opérations reste secrète. Laissez votre adresse : une seule dépêche, le jour où tout sera dévoilé.</p>
+      <p>
+        La suite des opérations reste secrète. Laissez votre adresse : une seule
+        dépêche, le jour où tout sera dévoilé.
+      </p>
 
       <label htmlFor="email">Adresse e-mail</label>
       <input
@@ -88,7 +98,14 @@ export default function NotifyForm() {
       />
 
       {/* Piège à robots : champ invisible pour les humains */}
-      <input name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hp" />
+      <input
+        name="website"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hp"
+      />
 
       <button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "Envoi…" : "Recevoir la dépêche"}
@@ -104,6 +121,9 @@ export default function NotifyForm() {
         </a>
         <a href={site.youtubeChannel} target="_blank" rel="noopener noreferrer">
           YouTube
+        </a>
+        <a href={site.bandcamp} target="_blank" rel="noopener noreferrer">
+          Bandcamp
         </a>
         <a href={site.linktree} target="_blank" rel="noopener noreferrer">
           Tous les liens
